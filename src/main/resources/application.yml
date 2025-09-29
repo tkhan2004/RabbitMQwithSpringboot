@@ -1,0 +1,14 @@
+spring:
+  rabbitmq:
+    host: ${RABBITMQ_HOST}
+    port: ${RABBITMQ_PORT}
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
+
+rabbitmq:
+  queue:
+    name: ${RABBITMQ_QUEUE}
+  exchange:
+    name: ${RABBITMQ_EXCHANGE}
+  binding:
+    name: ${RABBITMQ_ROUTING_KEY}
