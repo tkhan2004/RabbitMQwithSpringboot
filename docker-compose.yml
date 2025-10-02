@@ -1,0 +1,38 @@
+version: "3.9"
+services:
+  rabbitmq:
+    image: rabbitmq:4.1.4-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USERNAME}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    networks:
+      - spring-rabbitmq-net
+
+  app:
+    build: .
+    container_name: springboot-app
+    command: ./mvnw spring-boot:run
+    depends_on:
+      - rabbitmq
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: ${RABBITMQ_PORT}
+      RABBITMQ_USERNAME: ${RABBITMQ_USERNAME}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+      RABBITMQ_QUEUE: ${RABBITMQ_QUEUE}
+      RABBITMQ_JSON_QUEUE: ${RABBITMQ_JSON_QUEUE}
+      RABBITMQ_EXCHANGE: ${RABBITMQ_EXCHANGE}
+      RABBITMQ_ROUTING_KEY: ${RABBITMQ_ROUTING_KEY}
+      RABBITMQ_ROUTING_JSON_KEY: ${RABBITMQ_ROUTING_JSON_KEY}
+    ports:
+      - "8080:8080"
+    networks:
+      - spring-rabbitmq-net
+
+networks:
+  spring-rabbitmq-net:
+    driver: bridge

@@ -7,8 +7,12 @@ spring:
 
 rabbitmq:
   queue:
+    json:
+      name: ${RABBITMQ_JSON_QUEUE}
     name: ${RABBITMQ_QUEUE}
   exchange:
     name: ${RABBITMQ_EXCHANGE}
   binding:
+    json:
+      name: ${RABBITMQ_ROUTING_JSON_KEY}
     name: ${RABBITMQ_ROUTING_KEY}
